@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment secrets - never commit real credentials
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# Docker
+*.pid
+
+# Postgres data volume (if run locally outside Docker)
+pgdata/

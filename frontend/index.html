@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stock News</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; background: #0f172a; color: #e2e8f0; }
+    h1 { color: #38bdf8; }
+    select, button { padding: 8px; margin-right: 8px; }
+    .card { background: #1e293b; padding: 16px; border-radius: 8px; margin-bottom: 12px; }
+    .positive { border-left: 4px solid #22c55e; }
+    .negative { border-left: 4px solid #ef4444; }
+    .neutral { border-left: 4px solid #94a3b8; }
+    .source { font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <h1>📈 Stock News Dashboard</h1>
+
+  <select id="companySelect"></select>
+  <button onclick="loadNews()">Get News</button>
+
+  <div id="newsList" style="margin-top: 20px;"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

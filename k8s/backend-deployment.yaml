@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stocknews-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stocknews-backend
+  template:
+    metadata:
+      labels:
+        app: stocknews-backend
+    spec:
+      containers:
+        - name: stocknews-backend
+          image: yourregistry/stocknews-backend:1.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DB_HOST
+              value: "postgres-service"
+            - name: DB_NAME
+              value: "stocknews"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stocknews-backend-service
+spec:
+  selector:
+    app: stocknews-backend
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: LoadBalancer
